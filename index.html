@@ -147,7 +147,8 @@ function show(id){
   if(id === 'pick') introPick();
   if(id === 'deliver' && order){
     const p = PLACES[order.place];
-    $('camTitle').textContent = p.name + " 로 배달 출발!";
+    const lc = p.name.charCodeAt(p.name.length - 1) - 0xAC00, jong = (lc >= 0 && lc < 11172) ? lc % 28 : 0;
+    $('camTitle').textContent = p.name + (jong && jong !== 8 ? "으로" : "로") + " 배달 출발!";
     $('camImg').src = p.img;
     $('qrImg').style.display = p.qr ? '' : 'none';
     if(p.qr) $('qrImg').src = p.qr;
